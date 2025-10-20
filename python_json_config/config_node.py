@@ -4,16 +4,19 @@ from .utils import normalize_path
 
 
 class ConfigNode(object):
-    def __init__(self, config_dict: dict, path: List[str] = None):
-        self.__path = path or []
-        node_dict = {}
+    def __init__(self, config_dict: dict, path: List[str]=None):
+        """TODO: Implement this function"""
+        if path is None:
+            path = []
+    
+        self.__path = path
+        self.__node_dict = {}
+    
         for key, value in config_dict.items():
             if isinstance(value, dict):
-                node_dict[key] = ConfigNode(value, path=self.__path + [key])
+                self.__node_dict[key] = ConfigNode(value, path=self.__path + [key])
             else:
-                node_dict[key] = value
-
-        self.__node_dict = node_dict
+                self.__node_dict[key] = value
 
     def __getattr__(self, item):
         return self.get(item)
