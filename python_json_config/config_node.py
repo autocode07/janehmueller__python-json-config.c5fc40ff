@@ -21,15 +21,6 @@ class ConfigNode(object):
     def get(self, path: Union[str, List[str]]):
         path = normalize_path(path)
         key = path[0]
-        try:
-            value = self.__node_dict[key]
-            if len(path) == 1:
-                return value
-            else:
-                return value.get(path[1:])
-        except KeyError as exception:
-            print_path = '.'.join(self.__path) + ('.' if len(self.__path) > 0 else '')
-            raise KeyError(f'No value exists for key "{print_path}{key}"') from exception
 
     def update(self, path: Union[str, List[str]], value):
         path = normalize_path(path)
