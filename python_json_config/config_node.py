@@ -3,7 +3,7 @@ from typing import List, Union
 from .utils import normalize_path
 
 
-class ConfigNode(object):
+class ConfigNode():
     def __init__(self, config_dict: dict, path: List[str] = None):
         self.__path = path or []
         node_dict = {}
