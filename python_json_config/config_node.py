@@ -16,7 +16,10 @@ class ConfigNode(object):
         self.__node_dict = node_dict
 
     def __getattr__(self, item):
-        return self.get(item)
+        """TODO: Implement this function"""
+        if item in self.__node_dict:
+            return self.__node_dict[item]
+        raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{item}'")
 
     def get(self, path: Union[str, List[str]]):
         path = normalize_path(path)
