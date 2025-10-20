@@ -36,7 +36,7 @@ class ConfigNode(object):
         key = path[0]
         if len(path) == 1:
             if isinstance(value, dict):
-                self.__node_dict[key] = ConfigNode(value, path=self.__path + [key])
+                pass
             else:
                 self.__node_dict[key] = value
         else:
